@@ -46,7 +46,7 @@ The descendants library data is archived on Zenodo and citable via DOI:
 > Burrell, D. (2026). Descendants library for the groups of order 19683 (GRPS39) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21731387
 
 ## Contact
-For questions, comments and or issues contact [David Burrell](Davidburrell@ufl.edu)
+For questions, comments and or issues contact [David Burrell](mailto:davidburrell@me.com)
 
 
 ## License
