@@ -19,6 +19,7 @@ Persons := [
     FirstNames := "David",
     LastName := "Burrell",
     WWWHome := "https://davidburrell.github.io/",
+    GitHubUsername := "davidburrell",
     Email := "davidburrell@me.com",
     IsAuthor := true,
     IsMaintainer := true,
@@ -28,27 +29,21 @@ Persons := [
   ),
 ],
 
-#SourceRepository := rec( Type := "TODO", URL := "URL" ),
-#IssueTrackerURL := "TODO",
-# PackageWWWHome := "https://TODO/",
-# PackageInfoURL := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
-# README_URL     := Concatenation( ~.PackageWWWHome, "README.md" ),
-# ArchiveURL     := Concatenation( ~.PackageWWWHome,
-                                 # "/", ~.PackageName, "-", ~.Version ),
-
 GithubUser := "davidburrell",
 GithubRepository := ~.PackageName,
-GithubWWW := Concatenation("https://github.com/", ~.GithubUser, "/", ~.GithubRepository),
 
+SourceRepository := rec(
+    Type := "git",
+    URL := Concatenation("https://github.com/", ~.GithubUser, "/", ~.GithubRepository),
+),
+IssueTrackerURL := Concatenation( ~.SourceRepository.URL, "/issues" ),
 PackageWWWHome := Concatenation("https://", ~.GithubUser, ".github.io/", ~.GithubRepository, "/"),
 README_URL     := Concatenation( ~.PackageWWWHome, "README.md" ),
 PackageInfoURL := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
-# The following assumes you are using the Github releases system. If not, adjust
-# it accordingly.
-ArchiveURL     := Concatenation(~.GithubWWW,
-                    "/archive/refs/tags/v.", ~.Version),
-ArchiveFormats := ".tar.gz .zip",
-# ArchiveFormats := ".tar.gz",
+ArchiveURL     := Concatenation( ~.SourceRepository.URL,
+                                 "/releases/download/v", ~.Version,
+                                 "/", ~.PackageName, "-", ~.Version ),
+ArchiveFormats := ".tar.gz",
 
 ##  Status information. Currently the following cases are recognized:
 ##    "accepted"      for successfully refereed packages
@@ -68,7 +63,7 @@ PackageDoc := rec(
   HTMLStart := "doc/chap0.html",
   PDFFile   := "doc/manual.pdf",
   SixFile   := "doc/manual.six",
-  LongTitle := " ",
+  LongTitle := "Library of the groups of order 19683",
 ),
 
 Dependencies := rec(
